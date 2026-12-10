@@ -15,13 +15,18 @@ export function T({ en, ta }: { en: ReactNode; ta: ReactNode }) {
   );
 }
 
-/** Logo text. On the white nav the red is darkened (#C8102E, 5.0:1) to pass contrast. */
+/**
+ * EnlightTechz Game Zone logo: "ET" monogram with a glowing spark, wordmark, and a small "GAME ZONE" line.
+ * On the white nav the red is darkened (#C8102E, 5.0:1) to pass contrast.
+ */
 export function Logo({ dark = false }: { dark?: boolean }) {
+  const red = dark ? "#c8102e" : "var(--red)";
   return (
     <span className="logo" style={{ color: dark ? "#0a0a0b" : "var(--text-primary)" }}>
-      <span className="logo-mark" aria-hidden style={dark ? undefined : { background: "var(--frost)", color: "#0a0a0b" }}>KPZ</span>
-      <span>
-        Karthi<span style={{ color: dark ? "#c8102e" : "var(--red)" }}>Play</span>Zone
+      <span className="logo-mark" aria-hidden style={dark ? undefined : { background: "var(--frost)", color: "#0a0a0b" }}>ET</span>
+      <span className="logo-text">
+        <span className="logo-name">Enlight<span style={{ color: red }}>Techz</span></span>
+        <span className="logo-sub" style={{ color: dark ? "#4a4a52" : "var(--text-secondary)" }}>Game Zone</span>
       </span>
     </span>
   );
@@ -67,7 +72,7 @@ export function KeyArt({ game, poster = true }: { game: Game; poster?: boolean }
   );
 }
 
-/** Original KPZ gamepad illustration. */
+/** Original gamepad illustration. */
 export function Controller({ glow = true }: { glow?: boolean }) {
   return (
     <svg viewBox="0 0 640 400" role="img" aria-label="Game controller">

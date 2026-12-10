@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { Medal, Trophy } from "lucide-react";
 import { Page, PageHeader } from "@/components/Page";
 import { T } from "@/components/ui";
-import { teams } from "@/lib/data";
+import { teams, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Team rankings & Wall of Fame | KarthiPlayZone Karaikal",
-  description: "KarthiPlayZone tournament leaderboard: teams ranked by total tournament wins, plus the Wall of Fame.",
+  title: `Team rankings & Wall of Fame | ${site.name} ${site.city}`,
+  description: `${site.name} tournament leaderboard: teams ranked by total tournament wins, plus the Wall of Fame.`,
   alternates: { canonical: "/ranks" },
 };
 
@@ -59,7 +59,7 @@ export default function RanksPage() {
             </table>
           </div>
           <p style={{ color: "var(--text-muted)", fontSize: 14, marginTop: 16 }}>
-            <T en="Updated after each event by KPZ staff. Player rankings arrive with online accounts." ta="ஒவ்வொரு போட்டிக்குப் பின் KPZ ஊழியர்கள் புதுப்பிப்பார்கள். வீரர் தரவரிசை ஆன்லைன் கணக்குகளுடன் வரும்." />
+            <T en={`Updated after each event by ${site.short} staff. Player rankings arrive with online accounts.`} ta={`ஒவ்வொரு போட்டிக்குப் பின் ${site.short} ஊழியர்கள் புதுப்பிப்பார்கள். வீரர் தரவரிசை ஆன்லைன் கணக்குகளுடன் வரும்.`} />
           </p>
           <div style={{ textAlign: "center", marginTop: 40 }}>
             <Link href="/tournaments" className="btn btn-cta btn-lg"><Trophy size={18} aria-hidden /> <T en="Enter a tournament" ta="போட்டியில் பங்கேற்கவும்" /></Link>

@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { BookForm } from "@/components/BookForm";
 import { Page } from "@/components/Page";
 import { T } from "@/components/ui";
 import { m } from "@/lib/messages";
 
 export const metadata: Metadata = {
-  title: "Book a slot — KarthiPlayZone, Karaikal",
-  description: "Book a PS5, PS4, PS3 or PS2 gaming station by the hour at KarthiPlayZone, Karaikal.",
+  title: `Book a slot — ${site.name}, ${site.city}`,
+  description: `Book a PS5, PS4, PS3 or PS2 gaming station by the hour at ${site.name}, ${site.city}.`,
 };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;

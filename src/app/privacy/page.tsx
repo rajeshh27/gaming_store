@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy — KarthiPlayZone" };
+export const metadata: Metadata = { title: `Privacy — ${site.name}` };
 
 export default function Privacy() {
   return (

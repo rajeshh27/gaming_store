@@ -38,8 +38,8 @@ export function BookForm({ initialGame, initialHours, initialStation }: { initia
 
   const text =
     lang === "ta"
-      ? `வணக்கம் KPZ! ஸ்லாட் புக் செய்ய விரும்புகிறேன்:\nதேதி & நேரம்: ${when}\nகேம்: ${game.title} (${game.console})\nமணி நேரம்: ${hours}\nஸ்டேஷன்: ${st ? `${st.code} ${st.name}` : "காலியான எந்த ஸ்டேஷனும்"}\nதோராய விலை: ₹${total}`
-      : `Hi KPZ! I'd like to book a slot:\nDate & time: ${when}\nGame: ${game.title} (${game.console})\nHours: ${hours}\nStation: ${st ? `${st.code} ${st.name}` : "Any free station"}\nEstimated price: ₹${total}`;
+      ? `வணக்கம் ${site.short}! ஸ்லாட் புக் செய்ய விரும்புகிறேன்:\nதேதி & நேரம்: ${when}\nகேம்: ${game.title} (${game.console})\nமணி நேரம்: ${hours}\nஸ்டேஷன்: ${st ? `${st.code} ${st.name}` : "காலியான எந்த ஸ்டேஷனும்"}\nதோராய விலை: ₹${total}`
+      : `Hi ${site.short}! I'd like to book a slot:\nDate & time: ${when}\nGame: ${game.title} (${game.console})\nHours: ${hours}\nStation: ${st ? `${st.code} ${st.name}` : "Any free station"}\nEstimated price: ₹${total}`;
   const wa = `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
   /** Book now: date and start time are required, then the booking opens in WhatsApp for staff to confirm. */

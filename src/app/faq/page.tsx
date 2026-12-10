@@ -6,8 +6,8 @@ import { T } from "@/components/ui";
 import { faq, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "FAQ — prices, booking, tournaments | KarthiPlayZone Karaikal",
-  description: "Answers about prices, booking, opening hours, multiplayer, tournaments, parties, console repair and cancellations at KarthiPlayZone, Karaikal.",
+  title: `FAQ — prices, booking, tournaments | ${site.name} ${site.city}`,
+  description: `Answers about prices, booking, opening hours, multiplayer, tournaments, parties, console repair and cancellations at ${site.name}, ${site.city}.`,
   alternates: { canonical: "/faq" },
 };
 

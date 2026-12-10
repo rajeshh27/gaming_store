@@ -74,8 +74,19 @@ export const teams = [
   { name: "Ultra Warriors", wins: 12 },
 ];
 
+/**
+ * Every shop detail lives here: change it once and the whole site (pages, titles, logo text, SEO data) follows.
+ * TODO(owner): contact details below are still the previous shop's until the new ones are provided.
+ */
 export const site = {
-  name: "KarthiPlayZone",
+  name: "EnlightTechz Game Zone",
+  /** Short name for tight spots (chips, WhatsApp greeting). */
+  short: "EnlightTechz",
+  /** The console sales & service counter. */
+  store: "EnlightTechz Store",
+  city: "Karaikal",
+  cityTa: "காரைக்கால்",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.karthiplayzone.in",
   founded: "6 July 2003",
   foundedYear: 2003,
   address: "2nd Floor, 8/9, Bharathiyar Rd, Karaikal, Puducherry 609602",
@@ -138,6 +149,6 @@ export const faq: { q: { en: string; ta: string }; a: { en: string; ta: string }
   { q: { en: "Can I play with friends on one station?", ta: "ஒரே ஸ்டேஷனில் நண்பர்களுடன் விளையாடலாமா?" }, a: { en: "Yes. Multiplayer games like FC 26, WWE 2K26 and Cricket 26 support up to 4 players on one station.", ta: "ஆம். FC 26, WWE 2K26, Cricket 26 போன்ற கேம்களில் ஒரே ஸ்டேஷனில் 4 பேர் வரை விளையாடலாம்." } },
   { q: { en: "How do tournaments work?", ta: "போட்டிகள் எப்படி நடக்கும்?" }, a: { en: "Register with the entry fee, play a home-and-away league, and the top 4 go to the semi-finals and grand final. The winner gets the trophy and a place on the Wall of Fame.", ta: "நுழைவுக் கட்டணத்துடன் பதிவு செய்து, ஹோம் & அவே லீக் விளையாடுங்கள். முதல் 4 பேர் அரையிறுதி, பின் இறுதிப் போட்டி. வெற்றியாளருக்கு கோப்பையும் புகழ் சுவரில் இடமும்." } },
   { q: { en: "Can you host a birthday party?", ta: "பிறந்தநாள் பார்ட்டி நடத்த முடியுமா?" }, a: { en: "Yes. Tell us the date and group size on the Parties page or WhatsApp and we'll reserve stations and plan a mini-tournament.", ta: "ஆம். பார்ட்டி பக்கத்தில் அல்லது வாட்ஸ்அப்பில் தேதி, குழு அளவு சொல்லுங்கள் — ஸ்டேஷன்களை ஒதுக்கி மினி-போட்டி திட்டமிடுவோம்." } },
-  { q: { en: "Do you repair or sell consoles?", ta: "கன்சோல் விற்பனை, பழுது நீக்கம் உண்டா?" }, a: { en: "Yes — Karthi Play Store sells and services all game consoles and controllers. See Sales & Service.", ta: "ஆம் — Karthi Play Store அனைத்து கேம் கன்சோல்கள், கன்ட்ரோலர்களை விற்கிறது, சர்வீஸ் செய்கிறது." } },
+  { q: { en: "Do you repair or sell consoles?", ta: "கன்சோல் விற்பனை, பழுது நீக்கம் உண்டா?" }, a: { en: "Yes — EnlightTechz Store sells and services all game consoles and controllers. See Sales & Service.", ta: "ஆம் — EnlightTechz Store அனைத்து கேம் கன்சோல்கள், கன்ட்ரோலர்களை விற்கிறது, சர்வீஸ் செய்கிறது." } },
   { q: { en: "What is the cancellation policy?", ta: "ரத்து செய்யும் விதி என்ன?" }, a: { en: "Full refund 24 hours or more before your slot, 50% between 6 and 24 hours, none under 6 hours. (Draft, awaiting owner approval.)", ta: "24 மணி நேரத்துக்கு முன் ரத்து செய்தால் முழுப் பணம், 6–24 மணி நேரத்துக்குள் 50%, 6 மணி நேரத்துக்குள் இல்லை. (வரைவு)" } },
 ];

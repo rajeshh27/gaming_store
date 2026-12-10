@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { Armchair, Gamepad2, Monitor, Zap } from "lucide-react";
 import { StationGrid } from "@/components/Interactive";
 import { Page, PageHeader, SectionHead } from "@/components/Page";
 import { T } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "PS5 stations — 10 themed gaming zones | KarthiPlayZone Karaikal",
-  description: "Ten themed PS5 stations at KarthiPlayZone, Karaikal — Vice City, FIFA Arena, SmackDown Zone and more. Book your station by the hour.",
+  title: `PS5 stations — 10 themed gaming zones | ${site.name} ${site.city}`,
+  description: `Ten themed PS5 stations at ${site.name}, ${site.city} — Vice City, FIFA Arena, SmackDown Zone and more. Book your station by the hour.`,
   alternates: { canonical: "/stations" },
 };
 

@@ -7,8 +7,8 @@ import { Cover, T } from "@/components/ui";
 import { events, gameById, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Tournaments — FC 26 & WWE leagues | KarthiPlayZone Karaikal",
-  description: "Enter FC 26 1v1 leagues and WWE SmackDown tag-team battles at KarthiPlayZone, Karaikal. Home-and-away league, semi-finals, grand final, trophy and Wall of Fame.",
+  title: `Tournaments — FC 26 & WWE leagues | ${site.name} ${site.city}`,
+  description: `Enter FC 26 1v1 leagues and WWE SmackDown tag-team battles at ${site.name}, ${site.city}. Home-and-away league, semi-finals, grand final, trophy and Wall of Fame.`,
   alternates: { canonical: "/tournaments" },
 };
 

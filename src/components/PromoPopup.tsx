@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, X } from "lucide-react";
+import { site } from "@/lib/data";
 import { T } from "./ui";
 
 /** Shown once per browser session, 15 s after the visitor first arrives (the timer survives page changes). */
@@ -53,7 +54,7 @@ export function PromoPopup() {
     >
       <div className="promo-card">
         <h2 id="promo-title" className="sr-only">
-          <T en="Offer: 2 hours for ₹50 at Karthi Play Zone" ta="சலுகை: Karthi Play Zone-ல் 2 மணி நேரம் ₹50" />
+          <T en={`Offer: 2 hours for ₹50 at ${site.name}`} ta={`சலுகை: ${site.name}-ல் 2 மணி நேரம் ₹50`} />
         </h2>
         <button type="button" className="promo-close" aria-label="Close offer" onClick={close} autoFocus>
           <X size={20} aria-hidden />
@@ -61,7 +62,7 @@ export function PromoPopup() {
         <div className="promo-img">
           <Image
             src="/promo/popup.png"
-            alt="Karthi Play Zone — Play, Enjoy, Repeat. 2 hours ₹50. PC games, racing, VR zone. Come and play now!"
+            alt={`${site.name} offer — Play, Enjoy, Repeat. 2 hours ₹50. PC games, racing, VR zone. Come and play now!`}
             fill
             sizes="(max-width: 600px) 86vw, 440px"
             style={{ objectFit: "cover" }}

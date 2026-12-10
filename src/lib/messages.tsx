@@ -2,7 +2,7 @@
 // Game titles, genres, station names and the postal address stay in English on purpose.
 // Tamil copy must be reviewed by a native speaker before launch.
 import type { ReactNode } from "react";
-import { totalGames } from "./data";
+import { site, totalGames } from "./data";
 
 export type Msg = { en: ReactNode; ta: ReactNode };
 
@@ -68,7 +68,7 @@ export const m = {
     all: { en: "All", ta: "எல்லாம்" },
     premium: { en: "Premium", ta: "பிரீமியம்" },
     newArrival: { en: "New arrival", ta: "புதிய வரவு" },
-    popular: { en: "Popular at KPZ", ta: "KPZ-ல் பிரபலம்" },
+    popular: { en: "Popular here", ta: "இங்கே பிரபலம்" },
     perHour: (p: number): Msg => ({ en: `₹${p}/hr`, ta: `₹${p}/மணி` }),
     players: (p: string): Msg => ({ en: `${p} ${p === "1" ? "player" : "players"}`, ta: `${p} வீரர்` }),
     slots: { en: "1-hour slots", ta: "1 மணி ஸ்லாட்" },
@@ -99,7 +99,7 @@ export const m = {
     book: (h: number, pay: number): Msg => ({ en: `Book ${h} hour${h > 1 ? "s" : ""} · ₹${pay}`, ta: `${h} மணி நேரம் புக் செய் · ₹${pay}` }),
   },
   arc: {
-    eyebrow: { en: "Now playing at KPZ", ta: "KPZ-ல் இப்போது விளையாடப்படுபவை" },
+    eyebrow: { en: `Now playing at ${site.short}`, ta: `${site.short}-ல் இப்போது விளையாடப்படுபவை` },
     title: (n: ReactNode): Msg => ({ en: <>{n}+ games.<br /><em>One</em> controller.</>, ta: <>{n}+ கேம்கள்.<br /><em>ஒரே</em> கன்ட்ரோலர்.</> }),
     lead: { en: "From PS2 classics to day-one PS5 releases. New titles land every month.", ta: "PS2 கிளாசிக்ஸ் முதல் புதிய PS5 வெளியீடுகள் வரை. ஒவ்வொரு மாதமும் புதிய கேம்கள்." },
   },
@@ -149,7 +149,7 @@ export const m = {
     plan: { en: "Plan on WhatsApp", ta: "வாட்ஸ்அப்பில் திட்டமிடுங்கள்" },
   },
   gallery: {
-    eyebrow: { en: "Inside KPZ", ta: "KPZ உள்ளே" },
+    eyebrow: { en: `Inside ${site.short}`, ta: `${site.short} உள்ளே` },
     title: { en: <>Real lounge. <em>Real</em> squads.</>, ta: <>உண்மையான அரங்கம். <em>உண்மையான</em> குழுக்கள்.</> },
     lead: { en: "No stock photos — this is the floor in Karaikal on a busy night.", ta: "ஸ்டாக் புகைப்படங்கள் இல்லை — இது காரைக்காலில் ஒரு பரபரப்பான இரவு." },
   },
@@ -159,7 +159,7 @@ export const m = {
     title: { en: <>Karaikal&apos;s home of <em>play</em>, since 2003.</>, ta: <>2003 முதல் காரைக்காலின் <em>விளையாட்டு</em> இல்லம்.</> },
     hours: { en: "Mon–Sun · 9:00 AM – 11:00 PM", ta: "திங்கள்–ஞாயிறு · காலை 9 – இரவு 11" },
     slots: { en: "Bookable slots 7 AM – 11 PM", ta: "புக் செய்யக்கூடிய நேரம் காலை 7 – இரவு 11" },
-    map: { en: "Map to KarthiPlayZone", ta: "KarthiPlayZone வரைபடம்" },
+    map: { en: `Map to ${site.name}`, ta: `${site.name} வரைபடம்` },
   },
   footer: {
     blurb: {

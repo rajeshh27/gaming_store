@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Page, PageHeader, SectionHead } from "@/components/Page";
 import { Visit } from "@/components/Sections";
 
 export const metadata: Metadata = {
-  title: "Contact & directions | KarthiPlayZone, Bharathiyar Rd, Karaikal",
-  description: "Find KarthiPlayZone on the 2nd floor, 8/9 Bharathiyar Rd, Karaikal. Open daily 9 AM–11 PM. Call, WhatsApp or get directions.",
+  title: `Contact & directions | ${site.name}, ${site.city}`,
+  description: `Find ${site.name} at ${site.address}. Open daily 9 AM–11 PM. Call, WhatsApp or get directions.`,
   alternates: { canonical: "/contact" },
 };
 

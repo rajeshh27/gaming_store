@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { Cake, Gamepad2, Trophy, Users } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Page, PageHeader, SectionHead } from "@/components/Page";
 import { T } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Birthday parties & group bookings | KarthiPlayZone Karaikal",
-  description: "Host a gaming birthday party or group session at KarthiPlayZone, Karaikal: multiple PS5 stations, snacks and your own mini-tournament.",
+  title: `Birthday parties & group bookings | ${site.name} ${site.city}`,
+  description: `Host a gaming birthday party or group session at ${site.name}, ${site.city}: multiple PS5 stations, snacks and your own mini-tournament.`,
   alternates: { canonical: "/parties" },
 };
 

@@ -299,11 +299,11 @@ export function Visit() {
         </div>
         <div className="visit-grid">
           <div className="map reveal">
-            <iframe src={site.mapEmbed} title="Map to KarthiPlayZone" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe src={site.mapEmbed} title={`Map to ${site.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </div>
           <div className="card reveal" style={{ padding: "clamp(22px,3vw,34px)", "--d": "120ms" } as CSSProperties}>
             <figure className="storefront">
-              <Image src={storefront.src} alt="KarthiPlayZone building on Bharathiyar Road, Karaikal" fill sizes="(max-width: 960px) 90vw, 440px" style={{ objectFit: "cover", objectPosition: "50% 25%" }} />
+              <Image src={storefront.src} alt={`${site.name} building, ${site.address}`} fill sizes="(max-width: 960px) 90vw, 440px" style={{ objectFit: "cover", objectPosition: "50% 25%" }} />
               <figcaption><T {...m.visit.storefront} /></figcaption>
             </figure>
             <OpenStatus />
@@ -366,9 +366,9 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="giant" aria-hidden>PLAYZONE</div>
+        <div className="giant" aria-hidden>GAMEZONE</div>
         <p style={{ marginTop: 24, fontSize: 13, color: "var(--text-muted)", textAlign: "center" }}>
-          © KarthiPlayZone, Karaikal · <T {...m.footer.tm} />
+          © {site.name}, {site.city} · <T {...m.footer.tm} />
         </p>
       </div>
     </footer>

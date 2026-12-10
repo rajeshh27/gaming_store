@@ -4,11 +4,11 @@ import { GameGrid } from "@/components/GameGrid";
 import { GameLibrary } from "@/components/GameLibrary";
 import { Page, PageHeader } from "@/components/Page";
 import { T } from "@/components/ui";
-import { consoleCounts, games, totalGames, type ConsoleId } from "@/lib/data";
+import { consoleCounts, games, totalGames, type ConsoleId, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Games — 460+ PS5, PS4, PS3 & PS2 titles | KarthiPlayZone Karaikal",
-  description: "Browse the KarthiPlayZone game library: GTA VI, FC 26, WWE 2K26, Spider-Man 2 and 460+ more across PS5, PS4, PS3 and PS2. Filter by console, genre and players.",
+  title: `Games — 460+ PS5, PS4, PS3 & PS2 titles | ${site.name} ${site.city}`,
+  description: `Browse the ${site.name} game library: GTA VI, FC 26, WWE 2K26, Spider-Man 2 and 460+ more across PS5, PS4, PS3 and PS2. Filter by console, genre and players.`,
   alternates: { canonical: "/games" },
 };
 

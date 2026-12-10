@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Zap } from "lucide-react";
+import { site } from "@/lib/data";
 import { m } from "@/lib/messages";
 import { LangToggle } from "./client";
 import { Logo, T } from "./ui";
@@ -61,7 +62,7 @@ export function Navbar() {
     <>
       <header className={`nav ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-inner">
-          <Link href="/" className="nav-logo" aria-label="KarthiPlayZone home"><Logo dark /></Link>
+          <Link href="/" className="nav-logo" aria-label={`${site.name} home`}><Logo dark /></Link>
           <nav className="nav-links" aria-label="Primary">
             {primary.map((l) => (
               <Link key={l.href} href={l.href} aria-current={isActive(pathname, l.href) ? "page" : undefined}><T {...l.msg} /></Link>

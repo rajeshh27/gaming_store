@@ -6,8 +6,8 @@ import { T } from "@/components/ui";
 import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "About — Karaikal's gaming lounge since 2003 | KarthiPlayZone",
-  description: "KarthiPlayZone has been Karaikal's home of console gaming since 6 July 2003 — from PS2 to PS5, tournaments, parties and console sales & service.",
+  title: `About — ${site.city}'s gaming lounge since 2003 | ${site.name}`,
+  description: `${site.name} has been ${site.city}'s home of console gaming since 6 July 2003 — from PS2 to PS5, tournaments, parties and console sales & service.`,
   alternates: { canonical: "/about" },
 };
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow={{ en: "About KPZ", ta: "KPZ பற்றி" }}
+        eyebrow={{ en: `About ${site.short}`, ta: `${site.short} பற்றி` }}
         title={{ en: <>Karaikal&apos;s home of <em>play.</em></>, ta: <>காரைக்காலின் <em>விளையாட்டு</em> இல்லம்.</> }}
         lead={{ en: "A neighbourhood console lounge that has grown up with its players — four PlayStation generations under one roof.", ta: "வீரர்களுடன் சேர்ந்து வளர்ந்த ஒரு கன்சோல் லவுஞ்ச் — நான்கு PlayStation தலைமுறைகள் ஒரே இடத்தில்." }}
       />
@@ -49,7 +49,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="card store-band reveal">
             <div>
-              <p className="eyebrow"><T en="Karthi Play Store" ta="Karthi Play Store" /></p>
+              <p className="eyebrow"><T en={site.store} ta={site.store} /></p>
               <h2 id="store-title" className="display sub-title" style={{ marginTop: 12 }}><T en="Consoles sold and serviced, next door." ta="கன்சோல் விற்பனையும் சர்வீஸும், அருகிலேயே." /></h2>
               <p className="lead" style={{ marginTop: 12 }}><T en="Consoles, controllers and accessories, plus service for every game console." ta="கன்சோல்கள், கன்ட்ரோலர்கள், உதிரிபாகங்கள், அனைத்து கேம் கன்சோல்களுக்கும் சர்வீஸ்." /></p>
             </div>

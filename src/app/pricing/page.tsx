@@ -4,10 +4,10 @@ import { CalendarX, Cake, Trophy, Zap } from "lucide-react";
 import { StreakCalc } from "@/components/Interactive";
 import { Page, PageHeader, SectionHead } from "@/components/Page";
 import { Cover, T } from "@/components/ui";
-import { events, games, rates } from "@/lib/data";
+import { events, games, rates, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Pricing & offers — ₹100/hour gaming | KarthiPlayZone Karaikal",
+  title: `Pricing & offers — ₹100/hour gaming | ${site.name} ${site.city}`,
   description: "Simple hourly pricing: ₹100/hr on PS5, PS4, PS3 and PS2. Premium PS5 titles ₹200/hr with a streak discount. Tournament entry and party bookings.",
   alternates: { canonical: "/pricing" },
 };

@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/games/[id]">): Pr
   const g = gameById((await params).id);
   if (!g) return {};
   return {
-    title: `${g.title} — play on ${g.console} in Karaikal | KarthiPlayZone`,
-    description: `Play ${g.title} (${g.genre}, ${g.players} player${g.players === "1" ? "" : "s"}) on ${g.console} at KarthiPlayZone, Karaikal. ₹${g.pricePerHour}/hour. Book a slot online.`,
+    title: `${g.title} — play on ${g.console} in ${site.city} | ${site.name}`,
+    description: `Play ${g.title} (${g.genre}, ${g.players} player${g.players === "1" ? "" : "s"}) on ${g.console} at ${site.name}, ${site.city}. ₹${g.pricePerHour}/hour. Book a slot online.`,
     alternates: { canonical: `/games/${g.id}` },
     openGraph: { images: g.cover ? [g.cover] : undefined },
   };
@@ -43,7 +43,7 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
     genre: g.genre,
     gamePlatform: `PlayStation ${g.console.slice(2)}`,
     image: g.cover,
-    offers: { "@type": "Offer", price: g.pricePerHour, priceCurrency: "INR", description: "Per hour of play at KarthiPlayZone, Karaikal", seller: { "@type": "LocalBusiness", name: site.name } },
+    offers: { "@type": "Offer", price: g.pricePerHour, priceCurrency: "INR", description: `Per hour of play at ${site.name}, ${site.city}`, seller: { "@type": "LocalBusiness", name: site.name } },
   };
 
   return (

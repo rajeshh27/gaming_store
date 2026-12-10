@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { games } from "@/lib/data";
+import { games, site } from "@/lib/data";
 
 // Set NEXT_PUBLIC_SITE_URL at deploy time; the live domain is the default.
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.karthiplayzone.in";
+const base = site.url;
 const pages = ["", "/games", "/pricing", "/stations", "/tournaments", "/ranks", "/parties", "/services", "/about", "/faq", "/contact", "/book", "/terms", "/privacy", "/refunds"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { Gamepad2, ShoppingBag, Wrench } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Page, PageHeader, SectionHead } from "@/components/Page";
 import { T } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Console sales & service in Karaikal | Karthi Play Store",
-  description: "Buy and repair PlayStation and other game consoles and controllers in Karaikal at Karthi Play Store, part of KarthiPlayZone.",
+  title: `Console sales & service in ${site.city} | ${site.store}`,
+  description: `Buy and repair PlayStation and other game consoles and controllers in ${site.city} at ${site.store}, part of ${site.name}.`,
   alternates: { canonical: "/services" },
 };
 
@@ -20,7 +21,7 @@ export default function ServicesPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow={{ en: "Karthi Play Store", ta: "Karthi Play Store" }}
+        eyebrow={{ en: site.store, ta: site.store }}
         title={{ en: <>Sales & <em>service.</em></>, ta: <>விற்பனை & <em>சர்வீஸ்.</em></> }}
         lead={{ en: "All game consoles — sold and serviced by the same people who run the lounge.", ta: "அனைத்து கேம் கன்சோல்களும் — லவுஞ்ச் நடத்தும் அதே குழுவால் விற்பனை, சர்வீஸ்." }}
       />

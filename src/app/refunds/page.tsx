@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Refunds & cancellation — KarthiPlayZone" };
+export const metadata: Metadata = { title: `Refunds & cancellation — ${site.name}` };
 
 // Proposed default from the implementation plan (§0, Q5). Must be approved by the owner.
 export default function Refunds() {
