@@ -11,13 +11,14 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], weight: ["400", "600", "700", "800"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.karthiplayzone.in"),
   title: "KarthiPlayZone — PS5 Gaming Lounge in Karaikal | Book a Slot",
   description:
     "Book PS5, PS4, PS3 and PS2 gaming stations by the hour in Karaikal. 460+ games, GTA VI streak offers, WWE & FIFA tournaments, birthday parties. Since 2003.",
   openGraph: { title: "KarthiPlayZone — Feel the Game", description: "PS5 gaming lounge in Karaikal. Book online in seconds.", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a0a0b", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const jsonLd = {
   "@context": "https://schema.org",

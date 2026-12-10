@@ -1,5 +1,6 @@
 import { AlertTriangle } from "lucide-react";
 import { m, type Msg } from "@/lib/messages";
+import { Page } from "./Page";
 import { T } from "./ui";
 
 export type LegalSection = { h: Msg; items: Msg[] };
@@ -7,7 +8,7 @@ export type LegalSection = { h: Msg; items: Msg[] };
 /** Shared layout for Terms / Privacy / Refunds. Content is a DRAFT until the owner approves it (plan §0, Q5). */
 export function LegalPage({ title, sections }: { title: Msg; sections: LegalSection[] }) {
   return (
-    <main id="main" className="section page-top">
+    <Page className="section page-top">
       <div className="container legal">
         <h1 className="display section-title"><T {...title} /></h1>
         <p className="draft-banner" role="note"><AlertTriangle size={18} aria-hidden /> <T {...m.legal.draft} /></p>
@@ -20,6 +21,6 @@ export function LegalPage({ title, sections }: { title: Msg; sections: LegalSect
           </section>
         ))}
       </div>
-    </main>
+    </Page>
   );
 }

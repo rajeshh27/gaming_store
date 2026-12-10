@@ -28,7 +28,7 @@ export function LiveStrip() {
           ))}
         </div>
         <OpenStatus />
-        <Link href="/#stations" className="btn btn-ghost btn-sm">
+        <Link href="/stations" className="btn btn-ghost btn-sm">
           <T {...m.live.seeStations} /> <ChevronRight size={16} aria-hidden />
         </Link>
       </div>
@@ -96,7 +96,7 @@ export function GameStage() {
       <div className="container stage-top">
         <div>
           <h2 id="games-title" className="eyebrow"><T {...m.stage.eyebrow} /></h2>
-          <p style={{ color: "var(--text-secondary)", marginTop: 8, fontSize: 14 }}><T {...m.stage.sub(totalGames)} /></p>
+          <p className="stage-sub"><span><T {...m.stage.sub(totalGames)} /></span><Link href="/games" className="text-link"><T en="Browse all" ta="அனைத்தையும் பாருங்கள்" /> →</Link></p>
         </div>
         <div className="dock glass" role="group" aria-label="Filter by console">
           {tabs.map((t) => (
@@ -109,6 +109,8 @@ export function GameStage() {
 
       <div className="container stage-info" aria-live={autoplay ? "off" : "polite"}>
         <div key={active.id} className="swap">
+          {/* phones: the cover sits in the column instead of the floating poster, so nothing overlaps */}
+          <div className="stage-cover-m" aria-hidden><Cover game={active} sizes="150px" /></div>
           <div className="meta" style={{ marginTop: 0 }}>
             <span className="chip">{active.console}</span>
             <span className="chip">{active.genre}</span>
@@ -117,7 +119,7 @@ export function GameStage() {
             {active.tag === "popular" && <span className="chip chip-green"><T {...m.stage.popular} /></span>}
           </div>
           <h3 className="display">{active.title}</h3>
-          <div className="meta">
+          <div className="meta meta-stats">
             <span className="chip"><Zap size={13} aria-hidden /> <T {...m.stage.perHour(active.pricePerHour)} /></span>
             <span className="chip"><Users size={13} aria-hidden /> <T {...m.stage.players(active.players)} /></span>
             <span className="chip"><Clock size={13} aria-hidden /> <T {...m.stage.slots} /></span>
@@ -212,7 +214,7 @@ export function StationGrid() {
           return (
             <Link
               key={s.code}
-              href={`/book?station=${s.code}`}
+              href={`/book?game=${s.gameId}&station=${s.code}`}
               className="station glow-card reveal"
               style={{ "--c1": s.c1, "--c2": s.c2, "--d": `${(i % 5) * 70}ms` } as CSSProperties}
             >

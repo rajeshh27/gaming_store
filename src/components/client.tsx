@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Gamepad2, House, Trophy, Users, Zap } from "lucide-react";
 import { site } from "@/lib/data";
@@ -173,27 +174,17 @@ export function useDemoStations(count: number): DemoStatus[] | null {
 }
 
 /* ───────── mobile dock (R2 icon dock) ───────── */
-/** Hides while scrolling down so it never sits on top of what you're reading; returns on scroll up. */
+/** Bottom navigation bar on phones. Always fixed to the bottom of the screen. */
 export function MobileDock() {
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) < 8) return;
-      setHidden(y > last && y > 200);
-      last = y;
-    };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+  const pathname = usePathname();
+  const on = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
   return (
-    <nav className={`mdock glass ${hidden ? "hide" : ""}`} aria-label="Quick navigation">
-      <Link href="/#top"><House size={20} aria-hidden /><T {...m.nav.home} /></Link>
-      <Link href="/#games"><Gamepad2 size={20} aria-hidden /><T {...m.nav.games} /></Link>
-      <Link href="/book" className="book"><span className="ic"><Zap size={24} strokeWidth={2.5} aria-hidden /></span><T {...m.nav.book} /></Link>
-      <Link href="/#tournaments"><Trophy size={20} aria-hidden /><T {...m.nav.events} /></Link>
-      <Link href="/#ranks"><Users size={20} aria-hidden /><T {...m.nav.ranks} /></Link>
+    <nav className="mdock" aria-label="Quick navigation">
+      <Link href="/" aria-current={pathname === "/" ? "page" : undefined}><House size={20} aria-hidden /><T {...m.nav.home} /></Link>
+      <Link href="/games" aria-current={on("/games")}><Gamepad2 size={20} aria-hidden /><T {...m.nav.games} /></Link>
+      <Link href="/book" className="book" aria-current={on("/book")}><span className="ic"><Zap size={24} strokeWidth={2.5} aria-hidden /></span><T {...m.nav.book} /></Link>
+      <Link href="/tournaments" aria-current={on("/tournaments")}><Trophy size={20} aria-hidden /><T {...m.nav.events} /></Link>
+      <Link href="/ranks" aria-current={on("/ranks")}><Users size={20} aria-hidden /><T {...m.nav.ranks} /></Link>
     </nav>
   );
 }

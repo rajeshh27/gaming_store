@@ -103,3 +103,41 @@ export const lounge = [
   { src: "/lounge/floor-tall-1.jpg", w: 738, h: 1600, en: "Squads playing side by side", ta: "அருகருகே விளையாடும் குழுக்கள்" },
 ];
 export const storefront = { src: "/lounge/storefront.jpg", w: 382, h: 510 };
+
+/* ───────── content for the inner pages ───────── */
+export const genres = [...new Set(games.map((g) => g.genre))].sort();
+export const gameById = (id: string) => games.find((g) => g.id === id);
+
+/** Hourly rates per console. Premium titles override the console rate (see `pricePerHour` on each game). */
+export const rates: { console: ConsoleId; rate: number; note: { en: string; ta: string } }[] = [
+  { console: "PS5", rate: 100, note: { en: "10 themed stations · premium titles ₹200", ta: "10 தீம் ஸ்டேஷன்கள் · பிரீமியம் கேம்கள் ₹200" } },
+  { console: "PS4", rate: 100, note: { en: "The biggest library: 194 games", ta: "மிகப் பெரிய தொகுப்பு: 194 கேம்கள்" } },
+  { console: "PS3", rate: 100, note: { en: "248 classics, couch co-op favourites", ta: "248 கிளாசிக் கேம்கள்" } },
+  { console: "PS2", rate: 100, note: { en: "Retro corner: SmackDown! Here Comes the Pain", ta: "ரெட்ரோ பகுதி: SmackDown! Here Comes the Pain" } },
+];
+
+export type TourEvent = {
+  id: string;
+  title: string;
+  game: string;
+  format: { en: string; ta: string };
+  entry: number;
+  slots: number;
+  status: "open" | "soon" | "done";
+};
+/** Tournament formats from the brief. Dates are announced on WhatsApp/Instagram; none are invented here. */
+export const events: TourEvent[] = [
+  { id: "fifa-league", title: "FC 26 Pro League", game: "fc26", format: { en: "1v1 · home-and-away league → semis → final", ta: "1v1 · ஹோம் & அவே லீக் → அரையிறுதி → இறுதி" }, entry: 260, slots: 14, status: "soon" },
+  { id: "wwe-tag", title: "SmackDown Tag Team Battle", game: "wwe2k26", format: { en: "2v2 tag teams · knockout bracket", ta: "2v2 டேக் அணிகள் · நாக்அவுட்" }, entry: 140, slots: 8, status: "soon" },
+];
+
+export const faq: { q: { en: string; ta: string }; a: { en: string; ta: string } }[] = [
+  { q: { en: "How much does it cost to play?", ta: "விளையாட எவ்வளவு கட்டணம்?" }, a: { en: "₹100 per hour on almost every game and console. Premium PS5 titles (GTA VI, Forza Horizon 5) are ₹200 per hour, with a streak discount when you book hours in a row.", ta: "பெரும்பாலான கேம்களுக்கு மணிக்கு ₹100. பிரீமியம் PS5 கேம்கள் (GTA VI, Forza Horizon 5) மணிக்கு ₹200; தொடர்ந்து புக் செய்தால் தள்ளுபடி." } },
+  { q: { en: "Do I need to book in advance?", ta: "முன்பதிவு அவசியமா?" }, a: { en: "Walk-ins are welcome when a station is free, but evenings and weekends fill up. Booking ahead guarantees your station.", ta: "ஸ்டேஷன் காலியாக இருந்தால் நேரடியாக வரலாம். மாலை, வார இறுதி நாட்களில் கூட்டம் அதிகம் — முன்பதிவு செய்தால் ஸ்டேஷன் உறுதி." } },
+  { q: { en: "What are your opening hours?", ta: "உங்கள் நேரம் என்ன?" }, a: { en: "Every day, 9 AM to 11 PM. Bookable slots run in 1-hour blocks.", ta: "தினமும் காலை 9 முதல் இரவு 11 வரை. 1 மணி நேர ஸ்லாட்டுகள்." } },
+  { q: { en: "Can I play with friends on one station?", ta: "ஒரே ஸ்டேஷனில் நண்பர்களுடன் விளையாடலாமா?" }, a: { en: "Yes. Multiplayer games like FC 26, WWE 2K26 and Cricket 26 support up to 4 players on one station.", ta: "ஆம். FC 26, WWE 2K26, Cricket 26 போன்ற கேம்களில் ஒரே ஸ்டேஷனில் 4 பேர் வரை விளையாடலாம்." } },
+  { q: { en: "How do tournaments work?", ta: "போட்டிகள் எப்படி நடக்கும்?" }, a: { en: "Register with the entry fee, play a home-and-away league, and the top 4 go to the semi-finals and grand final. The winner gets the trophy and a place on the Wall of Fame.", ta: "நுழைவுக் கட்டணத்துடன் பதிவு செய்து, ஹோம் & அவே லீக் விளையாடுங்கள். முதல் 4 பேர் அரையிறுதி, பின் இறுதிப் போட்டி. வெற்றியாளருக்கு கோப்பையும் புகழ் சுவரில் இடமும்." } },
+  { q: { en: "Can you host a birthday party?", ta: "பிறந்தநாள் பார்ட்டி நடத்த முடியுமா?" }, a: { en: "Yes. Tell us the date and group size on the Parties page or WhatsApp and we'll reserve stations and plan a mini-tournament.", ta: "ஆம். பார்ட்டி பக்கத்தில் அல்லது வாட்ஸ்அப்பில் தேதி, குழு அளவு சொல்லுங்கள் — ஸ்டேஷன்களை ஒதுக்கி மினி-போட்டி திட்டமிடுவோம்." } },
+  { q: { en: "Do you repair or sell consoles?", ta: "கன்சோல் விற்பனை, பழுது நீக்கம் உண்டா?" }, a: { en: "Yes — Karthi Play Store sells and services all game consoles and controllers. See Sales & Service.", ta: "ஆம் — Karthi Play Store அனைத்து கேம் கன்சோல்கள், கன்ட்ரோலர்களை விற்கிறது, சர்வீஸ் செய்கிறது." } },
+  { q: { en: "What is the cancellation policy?", ta: "ரத்து செய்யும் விதி என்ன?" }, a: { en: "Full refund 24 hours or more before your slot, 50% between 6 and 24 hours, none under 6 hours. (Draft, awaiting owner approval.)", ta: "24 மணி நேரத்துக்கு முன் ரத்து செய்தால் முழுப் பணம், 6–24 மணி நேரத்துக்குள் 50%, 6 மணி நேரத்துக்குள் இல்லை. (வரைவு)" } },
+];

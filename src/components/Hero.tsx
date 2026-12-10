@@ -61,7 +61,7 @@ export function Hero() {
         </div>
         <span className="hero-cap r"><T {...m.hero.capR} /></span>
 
-        <Link href="/#offers" className="hero-card glass l">
+        <Link href="/pricing" className="hero-card glass l">
           <div className="thumb"><Cover game={gta} fs={11} showConsole={false} sizes="(max-width: 900px) 45vw, 84px" priority /></div>
           <div className="meta">
             <span className="chip chip-red chip-xs"><T {...m.hero.offerChip} /></span>
@@ -74,11 +74,11 @@ export function Hero() {
         <div className="hero-cta">
           <div className="row">
             <Link href="/book" className="btn btn-cta btn-lg"><Zap size={18} strokeWidth={2.5} aria-hidden /> <T {...m.cta.bookSlot} /></Link>
-            <Link href="/#games" className="btn btn-frost btn-lg"><Gamepad2 size={18} aria-hidden /> <T {...m.cta.exploreGames} /></Link>
+            <Link href="/games" className="btn btn-frost btn-lg"><Gamepad2 size={18} aria-hidden /> <T {...m.cta.exploreGames} /></Link>
           </div>
         </div>
 
-        <Link href="/#tournaments" className="hero-card glass r">
+        <Link href="/tournaments" className="hero-card glass r">
           <div className="thumb"><Cover game={wwe} fs={11} showConsole={false} sizes="(max-width: 900px) 45vw, 84px" priority /></div>
           <div className="meta">
             <span className="chip chip-yellow chip-xs"><T {...m.hero.tourChip} /></span>

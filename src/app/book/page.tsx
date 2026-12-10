@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { BookForm } from "@/components/BookForm";
+import { Page } from "@/components/Page";
 import { T } from "@/components/ui";
 import { m } from "@/lib/messages";
 
@@ -14,12 +15,14 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 async function BookFromParams({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-  return <BookForm initialGame={one(sp.game)} initialHours={Number(one(sp.hours)) || undefined} initialStation={one(sp.station)} />;
+  const game = one(sp.game), hours = one(sp.hours), station = one(sp.station);
+  // Next keeps visited pages mounted, so the form would keep its old state; the key resets it whenever the link changes.
+  return <BookForm key={`${game}|${hours}|${station}`} initialGame={game} initialHours={Number(hours) || undefined} initialStation={station} />;
 }
 
 export default function BookPage({ searchParams }: { searchParams: SP }) {
   return (
-    <main id="main" className="section page-top">
+    <Page className="section page-top">
       <div className="container">
         <div className="section-head">
           <div>
@@ -32,6 +35,6 @@ export default function BookPage({ searchParams }: { searchParams: SP }) {
           <BookFromParams searchParams={searchParams} />
         </Suspense>
       </div>
-    </main>
+    </Page>
   );
 }

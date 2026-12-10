@@ -1,15 +1,16 @@
+import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { GameStage, LiveStrip, StationGrid } from "@/components/Interactive";
 import { Gallery, NeonArc, Offers, Party, Stats, Ticker, Tournaments, Visit } from "@/components/Sections";
 import { T } from "@/components/ui";
-import { Effects } from "@/components/client";
+import { Page } from "@/components/Page";
 import { m } from "@/lib/messages";
 
 export default function Home() {
   return (
     <>
       <Ticker />
-      <main id="main">
+      <Page>
         <Hero />
         <LiveStrip />
         <div style={{ height: "clamp(48px, 8vw, 96px)" }} />
@@ -27,6 +28,7 @@ export default function Home() {
               <p className="lead"><T {...m.stations.lead} /></p>
             </div>
             <StationGrid />
+            <p className="see-all"><Link href="/stations" className="text-link"><T en="All about the stations" ta="ஸ்டேஷன்கள் பற்றி மேலும்" /> →</Link></p>
           </div>
         </section>
 
@@ -35,9 +37,7 @@ export default function Home() {
         <Party />
         <Gallery />
         <Visit />
-      </main>
-      {/* last in the page tree: its effect runs only after this page has hydrated */}
-      <Effects />
+      </Page>
     </>
   );
 }

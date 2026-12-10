@@ -60,6 +60,7 @@ export function Offers() {
                 </div>
               );
             })}
+            <p className="see-all" style={{ textAlign: "left", marginTop: 4 }}><Link href="/pricing" className="text-link"><T en="Full price list" ta="முழு விலைப் பட்டியல்" /> →</Link></p>
           </div>
         </div>
       </div>
@@ -129,7 +130,6 @@ function Tx({ msg, ...p }: { msg: { en: string; ta: string } } & React.SVGProps<
 }
 
 export function Tournaments() {
-  const [first, second, third, fourth] = teams;
   return (
     <section id="tournaments" className="section" aria-labelledby="tour-title">
       <div className="container">
@@ -142,61 +142,76 @@ export function Tournaments() {
         </div>
 
         <div className="tour-grid">
-          <div className="tour-card neon-frame glow-card reveal">
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <span className="chip chip-red"><Trophy size={13} aria-hidden /> FIFA 26 · 1v1</span>
-              <span className="chip"><T {...m.tour.entry} /></span>
-              <span className="chip"><T {...m.tour.players} /></span>
-            </div>
-            <h3 className="display" style={{ fontSize: "clamp(1.8rem,3.6vw,2.8rem)", marginTop: 18 }}><T {...m.tour.next} /></h3>
-            <p style={{ color: "var(--text-secondary)", marginTop: 10, lineHeight: 1.6, maxWidth: "52ch" }}><T {...m.tour.body} /></p>
-            <svg className="bracket" viewBox="0 0 560 192" role="img" aria-label="Bracket: four seeds, two semi-finals, one grand final">
-              <g fill="none" stroke="#2e2e33" strokeWidth="2">
-                <path d="M150 28 H190 V52 H230" /><path d="M150 76 H190 V52" />
-                <path d="M150 124 H190 V148 H230" /><path d="M150 172 H190 V148" />
-                <path d="M370 52 H400 V100 H430" /><path d="M370 148 H400 V100" />
-              </g>
-              {seeds.map(([n, y]) => (
-                <g key={n}>
-                  <rect x="0" y={y} width="150" height="32" rx="8" fill="#18181b" stroke="#2e2e33" />
-                  <Tx msg={m.tour.seed(n) as { en: string; ta: string }} x="14" y={y + 21} fill="#b4b4b8" fontSize="14" />
-                </g>
-              ))}
-              {[36, 132].map((y) => (
-                <g key={y}>
-                  <rect x="230" y={y} width="140" height="32" rx="8" fill="#18181b" stroke="#2e2e33" />
-                  <Tx msg={m.tour.semi} x="244" y={y + 21} fill="#a1a1a8" fontSize="14" />
-                </g>
-              ))}
-              <rect x="430" y="82" width="130" height="36" rx="10" fill="rgba(255,59,92,.14)" stroke="#ff3b5c" />
-              <Tx msg={m.tour.final} x="442" y="105" fill="#ff8da1" fontSize="13" fontWeight="700" />
-            </svg>
-            <a href={site.whatsapp} className="btn btn-cta" style={{ marginTop: 24 }}><Ticket size={17} aria-hidden /> <T {...m.tour.notify} /></a>
-          </div>
-
-          <div id="ranks" className="card glow-card reveal" style={{ padding: "clamp(22px,3vw,34px)", "--d": "120ms" } as CSSProperties}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 className="eyebrow" style={{ letterSpacing: "0.2em" }}><T {...m.tour.ranks} /></h3>
-              <Medal size={20} color="var(--yellow)" aria-hidden />
-            </div>
-            <ol className="podium" aria-label="Top three teams">
-              {[{ t: second, p: "p2", r: 2 }, { t: first, p: "p1", r: 1 }, { t: third, p: "p3", r: 3 }].map(({ t, p, r }) => (
-                <li key={t.name} className={`step ${p}`} value={r}>
-                  <div className="rank" style={{ color: r === 1 ? "var(--yellow)" : "var(--text-primary)" }}>#{r}</div>
-                  <div style={{ fontWeight: 700, fontSize: 14, marginTop: 4 }}>{t.name}</div>
-                  <div style={{ color: "var(--text-secondary)", fontSize: 13 }}><T {...m.tour.wins(t.wins)} /></div>
-                </li>
-              ))}
-            </ol>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 6px", borderTop: "1px solid var(--border)", marginTop: 16, color: "var(--text-secondary)" }}>
-              <span>#4 · {fourth.name}</span>
-              <span><T {...m.tour.wins(fourth.wins)} /></span>
-            </div>
-            <p style={{ color: "var(--text-muted)", fontSize: 13, marginTop: 6 }}><T {...m.tour.rankedBy} /></p>
-          </div>
+          <TourCard />
+          <RankCard id="ranks" />
         </div>
+        <p className="see-all"><Link href="/tournaments" className="text-link"><T en="Tournament hub" ta="போட்டி மையம்" /> →</Link> · <Link href="/ranks" className="text-link"><T en="Wall of Fame" ta="புகழ் சுவர்" /> →</Link></p>
       </div>
     </section>
+  );
+}
+
+/** Next-season card with the bracket preview (home + /tournaments). */
+export function TourCard() {
+  return (
+    <div className="tour-card neon-frame glow-card reveal">
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <span className="chip chip-red"><Trophy size={13} aria-hidden /> FIFA 26 · 1v1</span>
+        <span className="chip"><T {...m.tour.entry} /></span>
+        <span className="chip"><T {...m.tour.players} /></span>
+      </div>
+      <h3 className="display" style={{ fontSize: "clamp(1.8rem,3.6vw,2.8rem)", marginTop: 18 }}><T {...m.tour.next} /></h3>
+      <p style={{ color: "var(--text-secondary)", marginTop: 10, lineHeight: 1.6, maxWidth: "52ch" }}><T {...m.tour.body} /></p>
+      <svg className="bracket" viewBox="0 0 560 192" role="img" aria-label="Bracket: four seeds, two semi-finals, one grand final">
+        <g fill="none" stroke="#2e2e33" strokeWidth="2">
+          <path d="M150 28 H190 V52 H230" /><path d="M150 76 H190 V52" />
+          <path d="M150 124 H190 V148 H230" /><path d="M150 172 H190 V148" />
+          <path d="M370 52 H400 V100 H430" /><path d="M370 148 H400 V100" />
+        </g>
+        {seeds.map(([n, y]) => (
+          <g key={n}>
+            <rect x="0" y={y} width="150" height="32" rx="8" fill="#18181b" stroke="#2e2e33" />
+            <Tx msg={m.tour.seed(n) as { en: string; ta: string }} x="14" y={y + 21} fill="#b4b4b8" fontSize="14" />
+          </g>
+        ))}
+        {[36, 132].map((y) => (
+          <g key={y}>
+            <rect x="230" y={y} width="140" height="32" rx="8" fill="#18181b" stroke="#2e2e33" />
+            <Tx msg={m.tour.semi} x="244" y={y + 21} fill="#a1a1a8" fontSize="14" />
+          </g>
+        ))}
+        <rect x="430" y="82" width="130" height="36" rx="10" fill="rgba(255,59,92,.14)" stroke="#ff3b5c" />
+        <Tx msg={m.tour.final} x="442" y="105" fill="#ff8da1" fontSize="13" fontWeight="700" />
+      </svg>
+      <a href={site.whatsapp} className="btn btn-cta" style={{ marginTop: 24 }}><Ticket size={17} aria-hidden /> <T {...m.tour.notify} /></a>
+    </div>
+  );
+}
+
+/** Team ranks podium (home + /tournaments). */
+export function RankCard({ id }: { id?: string }) {
+  const [first, second, third, fourth] = teams;
+  return (
+    <div id={id} className="card glow-card reveal" style={{ padding: "clamp(22px,3vw,34px)", "--d": "120ms" } as CSSProperties}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <h3 className="eyebrow" style={{ letterSpacing: "0.2em" }}><T {...m.tour.ranks} /></h3>
+        <Medal size={20} color="var(--yellow)" aria-hidden />
+      </div>
+      <ol className="podium" aria-label="Top three teams">
+        {[{ t: second, p: "p2", r: 2 }, { t: first, p: "p1", r: 1 }, { t: third, p: "p3", r: 3 }].map(({ t, p, r }) => (
+          <li key={t.name} className={`step ${p}`} value={r}>
+            <div className="rank" style={{ color: r === 1 ? "var(--yellow)" : "var(--text-primary)" }}>#{r}</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginTop: 4 }}>{t.name}</div>
+            <div style={{ color: "var(--text-secondary)", fontSize: 13 }}><T {...m.tour.wins(t.wins)} /></div>
+          </li>
+        ))}
+      </ol>
+      <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 6px", borderTop: "1px solid var(--border)", marginTop: 16, color: "var(--text-secondary)" }}>
+        <span>#4 · {fourth.name}</span>
+        <span><T {...m.tour.wins(fourth.wins)} /></span>
+      </div>
+      <p style={{ color: "var(--text-muted)", fontSize: 13, marginTop: 6 }}><T {...m.tour.rankedBy} /></p>
+    </div>
   );
 }
 
@@ -235,7 +250,8 @@ export function Party() {
             <h2 id="party-title" className="display section-title" style={{ marginTop: 18 }}><T {...m.party.title} /></h2>
             <p className="lead" style={{ marginTop: 14 }}><T {...m.party.lead} /></p>
             <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
-              <a href={site.whatsapp} className="btn btn-cta btn-lg"><MessageCircle size={18} aria-hidden /> <T {...m.party.plan} /></a>
+              <Link href="/parties" className="btn btn-cta btn-lg"><Cake size={18} aria-hidden /> <T en="Plan your party" ta="பார்ட்டியைத் திட்டமிடுங்கள்" /></Link>
+              <a href={site.whatsapp} className="btn btn-ghost btn-lg"><MessageCircle size={18} aria-hidden /> <T {...m.cta.whatsapp} /></a>
               <a href={`tel:${site.phones[0].replace(/\s/g, "")}`} className="btn btn-frost btn-lg"><Phone size={18} aria-hidden /> <T {...m.cta.call} /></a>
             </div>
           </div>
@@ -321,17 +337,19 @@ export function Footer() {
           <nav aria-label="Play">
             <h2 className="footer-h"><T {...m.footer.play} /></h2>
             <ul>
-              <li><Link href="/#games"><T {...m.nav.games} /></Link></li>
-              <li><Link href="/#offers"><T {...m.footer.pricing} /></Link></li>
-              <li><Link href="/#stations"><T {...m.footer.stations} /></Link></li>
+              <li><Link href="/games"><T {...m.nav.games} /></Link></li>
+              <li><Link href="/pricing"><T {...m.footer.pricing} /></Link></li>
+              <li><Link href="/stations"><T {...m.footer.stations} /></Link></li>
+              <li><Link href="/parties"><T en="Parties" ta="பார்ட்டிகள்" /></Link></li>
               <li><Link href="/book"><T {...m.cta.bookSlot} /></Link></li>
             </ul>
           </nav>
           <nav aria-label="Community">
             <h2 className="footer-h"><T {...m.footer.community} /></h2>
             <ul>
-              <li><Link href="/#tournaments"><T {...m.nav.tournaments} /></Link></li>
-              <li><Link href="/#ranks"><T {...m.tour.ranks} /></Link></li>
+              <li><Link href="/tournaments"><T {...m.nav.tournaments} /></Link></li>
+              <li><Link href="/ranks"><T {...m.tour.ranks} /></Link></li>
+              <li><Link href="/about"><T {...m.nav.about} /></Link></li>
               <li><a href={site.instagram} rel="noopener">Instagram</a></li>
               <li><a href={site.facebook} rel="noopener">Facebook</a></li>
             </ul>
@@ -339,7 +357,9 @@ export function Footer() {
           <nav aria-label="Help">
             <h2 className="footer-h"><T {...m.footer.help} /></h2>
             <ul>
-              <li><Link href="/#visit"><T {...m.footer.contact} /></Link></li>
+              <li><Link href="/contact"><T {...m.footer.contact} /></Link></li>
+              <li><Link href="/faq"><T en="FAQ" ta="கேள்விகள்" /></Link></li>
+              <li><Link href="/services"><T en="Sales & service" ta="விற்பனை & சர்வீஸ்" /></Link></li>
               <li><Link href="/terms"><T {...m.footer.terms} /></Link></li>
               <li><Link href="/privacy"><T {...m.footer.privacy} /></Link></li>
               <li><Link href="/refunds"><T {...m.footer.refunds} /></Link></li>
