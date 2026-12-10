@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_Tamil, Sora } from "next/font/google";
 import { site } from "@/lib/data";
 import { MobileDock } from "@/components/client";
 import { Navbar } from "@/components/Navbar";
+import { PromoPopup } from "@/components/PromoPopup";
 import { Footer } from "@/components/Sections";
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <MobileDock />
+        <PromoPopup />
       </body>
     </html>
   );

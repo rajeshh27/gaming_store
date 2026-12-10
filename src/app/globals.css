@@ -782,3 +782,19 @@ a.info-card:hover { border-color: var(--text-muted); transform: translateY(-4px)
   .stage-info .meta-stats .chip svg { flex: none; width: 12px; height: 12px; }
 }
 @media (max-width: 760px) { html[data-lang="ta"] .stage-info .meta-stats .chip { font-size: clamp(10.5px, 3vw, 12px); padding-inline: 8px; } }
+
+/* promotion popup (shown once per session after 15 s) */
+.promo { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; display: grid; place-items: center; overflow: auto; color: inherit; }
+.promo:not([open]) { display: none; }
+.promo::backdrop { background: rgba(5, 5, 6, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: promo-fade 0.3s ease both; }
+.promo-card { position: relative; width: min(440px, 86vw); margin: 16px; animation: promo-in 0.45s var(--ease) both; }
+.promo-img { position: relative; width: 100%; aspect-ratio: 2 / 3; max-height: calc(100svh - 150px); border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 60px rgba(255, 194, 51, 0.25); }
+@supports (aspect-ratio: 1) { .promo-card { width: min(440px, 86vw, calc((100svh - 150px) * 2 / 3)); } }
+.promo-close { position: absolute; top: -14px; right: -14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--frost); color: #0a0a0b; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); cursor: pointer; }
+.promo-close:hover { background: #fff; }
+.promo-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
+.promo-actions .btn { width: 100%; padding-inline: 12px; }
+@keyframes promo-in { from { opacity: 0; transform: translateY(24px) scale(0.94); } }
+@keyframes promo-fade { from { opacity: 0; } }
+@media (max-width: 480px) { .promo-close { top: -10px; right: -6px; } }
+@media (prefers-reduced-motion: reduce) { .promo-card, .promo::backdrop { animation: none; } }
